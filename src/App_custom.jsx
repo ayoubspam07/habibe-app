@@ -11,22 +11,18 @@ import ApplicationTracker from './ApplicationTracker.jsx';
 
 library.add(fas, fab);
 
-function getResumeMeta(locale, page) {
+function getResumeMeta(locale, page, resumeData) {
   const isFr = locale === 'fr';
   const isCanada = page === 'canada';
   const pageLabel = isCanada ? (isFr ? 'CV canadien' : 'Canadian CV') : isFr ? 'CV' : 'Resume';
-  const title = `Ayoub Boudra Data Engineer ${pageLabel}`;
+  const title = `${resumeData?.basics?.firstName ?? 'Ayoub'} ${resumeData?.basics?.lastName ?? 'Boudra'} ${resumeData?.basics?.title ?? 'Data Engineer'} ${pageLabel}`;
   const description = isFr
     ? `CV d'Ayoub Boudra, Data Engineer spécialisé en pipelines cloud, analytics, BI et cas d'usage IA/ML.${isCanada ? ' Format canadien.' : ''}`
     : `Resume of Ayoub Boudra, a Data Engineer specialized in cloud data pipelines, analytics, BI and AI/ML use cases.${isCanada ? ' Canadian format.' : ''}`;
   const keywords = [
-    'Ayoub Boudra',
-    'Data Engineer',
-    'Cloud',
-    'Big Data',
-    'Python',
-    'SQL',
-    'BI',
+    `${resumeData?.basics?.firstName ?? 'Ayoub'} ${resumeData?.basics?.lastName ?? 'Boudra'}`,
+    resumeData?.basics?.title ?? 'Data Engineer',
+    ...(Array.isArray(resumeData?.keywords) ? resumeData.keywords : []),
     isFr ? 'CV' : 'Resume',
     isCanada ? 'Canada' : '',
   ]
@@ -990,7 +986,7 @@ function FloatingTools({ locale, page, onCopy, onPaste, onCopyPrompt, onEditResu
       : { key: 'copy', icon: 'copy', label: locale === 'fr' ? 'Copier JSON' : 'Copy JSON', action: onCopy },
     { key: 'prompt', icon: 'wand-magic-sparkles', label: locale === 'fr' ? 'Prompt IA' : 'AI prompt', action: onCopyPrompt },
     isCoverLetter && { key: 'edit-cl', icon: 'pen-to-square', label: locale === 'fr' ? 'Modifier la lettre' : 'Edit cover letter', action: onEditCoverLetter },
-    page === 'application' && { key: 'edit', icon: 'pen-to-square', label: locale === 'fr' ? 'Modifier ce CV' : 'Edit this resume', action: onEditResume },
+    (page === 'application' || page === 'cv') && { key: 'edit', icon: 'pen-to-square', label: locale === 'fr' ? 'Modifier le CV' : 'Edit resume', action: onEditResume },
     isCoverLetter
       ? { key: 'paste', icon: 'paste', label: locale === 'fr' ? 'Coller JSON' : 'Paste JSON', action: onPaste }
       : { key: 'paste', icon: 'paste', label: locale === 'fr' ? 'Coller JSON' : 'Paste JSON', action: onPaste },
@@ -1591,7 +1587,7 @@ function PostPasteResumeChoiceModal({ locale, onEditNow, onClose }) {
 
 const BASIC_FIELDS = ['firstName', 'lastName', 'title', 'tagline', 'email', 'phone', 'location'];
 
-function ResumeEditorModal({ locale, resumeData, onSave, onReset, onClose, saveState }) {
+function ResumeEditorModal({ locale, resumeData, onSave, onReset, onClose, saveState, defaultMode = false }) {
   const fr = locale === 'fr';
   const [draft, setDraft] = useState(() => JSON.parse(JSON.stringify(resumeData)));
   const labels = fr
@@ -1644,13 +1640,16 @@ function ResumeEditorModal({ locale, resumeData, onSave, onReset, onClose, saveS
   );
 
   return (
-    <ServiceModal title={fr ? 'Modifier le CV de cette candidature' : 'Edit this application resume'} onClose={onClose} wide>
+    <ServiceModal title={defaultMode
+      ? (fr ? 'Modifier le CV par défaut' : 'Edit default resume')
+      : (fr ? 'Modifier le CV de cette candidature' : 'Edit this application resume')} onClose={onClose} wide>
       <fieldset className="editor-section">
         <legend>{fr ? 'Informations personnelles' : 'Personal information'}</legend>
         <div className="service-form-grid">
           {BASIC_FIELDS.map((field) => <label className="service-field" key={field}><span>{labels[field]}</span><input type={field === 'email' ? 'email' : 'text'} value={draft.basics?.[field] ?? ''} onChange={(event) => updateBasics(field, event.target.value)} /></label>)}
           <label className="service-field is-full"><span>{fr ? 'Résumé professionnel' : 'Professional summary'}</span><textarea rows="4" value={draft.basics?.summary ?? ''} onChange={(event) => updateBasics('summary', event.target.value)} /></label>
           <label className="service-field is-full"><span>{fr ? 'Points forts, un par ligne' : 'Highlights, one per line'}</span><textarea rows="4" value={(draft.highlights ?? []).join('\n')} onChange={(event) => setDraft((prev) => ({ ...prev, highlights: event.target.value.split('\n').map((value) => value.trim()).filter(Boolean) }))} /></label>
+          <label className="service-field is-full"><span>{fr ? 'Mots-clés professionnels, un par ligne' : 'Professional keywords, one per line'}</span><textarea rows="4" value={(draft.keywords ?? []).join('\n')} onChange={(event) => setDraft((prev) => ({ ...prev, keywords: event.target.value.split('\n').map((value) => value.trim()).filter(Boolean) }))} /></label>
         </div>
       </fieldset>
       <fieldset className="editor-section">
@@ -1673,12 +1672,13 @@ function ResumeEditorModal({ locale, resumeData, onSave, onReset, onClose, saveS
         </label>
       </fieldset>
       {repeatable(fr ? 'Langues' : 'Languages', 'languages', [{ key: 'name', label: fr ? 'Langue' : 'Language' }, { key: 'level', label: fr ? 'Niveau' : 'Level' }], { name: '', level: '' })}
-      {repeatable(fr ? 'Expériences' : 'Experience', 'experience', [{ key: 'role', label: fr ? 'Poste' : 'Role' }, { key: 'company', label: fr ? 'Entreprise' : 'Company' }, { key: 'location', label: fr ? 'Lieu' : 'Location' }, { key: 'period', label: fr ? 'Période' : 'Period' }, { key: 'bullets', label: fr ? 'Missions, une par ligne' : 'Bullets, one per line', list: true }], { role: '', company: '', location: '', period: '', bullets: [] })}
+      {repeatable(fr ? 'Expériences' : 'Experience', 'experience', [{ key: 'role', label: fr ? 'Poste' : 'Role' }, { key: 'company', label: fr ? 'Entreprise' : 'Company' }, { key: 'location', label: fr ? 'Lieu' : 'Location' }, { key: 'period', label: fr ? 'Période' : 'Period' }, { key: 'mission', label: fr ? 'Mission principale' : 'Main mission', multiline: true }, { key: 'stack', label: fr ? 'Stack technique, une technologie par ligne' : 'Tech stack, one technology per line', list: true }, { key: 'bullets', label: fr ? 'Missions, une par ligne' : 'Bullets, one per line', list: true }], { role: '', company: '', location: '', period: '', mission: '', stack: [], bullets: [] })}
       {repeatable(fr ? 'Formations' : 'Education', 'education', [{ key: 'degree', label: fr ? 'Diplôme' : 'Degree' }, { key: 'school', label: fr ? 'École' : 'School' }, { key: 'location', label: fr ? 'Lieu' : 'Location' }, { key: 'period', label: fr ? 'Période' : 'Period' }], { degree: '', school: '', location: '', period: '' })}
       {repeatable('Certifications', 'certifications', [{ key: 'name', label: fr ? 'Nom' : 'Name' }, { key: 'provider', label: fr ? 'Organisme' : 'Provider' }, { key: 'href', label: 'URL' }], { name: '', provider: '', href: '' })}
+      {repeatable(fr ? 'Liens professionnels' : 'Professional links', 'links', [{ key: 'label', label: fr ? 'Libellé' : 'Label' }, { key: 'url', label: 'URL' }, { key: 'icon', label: fr ? 'Icône' : 'Icon' }], { label: '', url: '', icon: '' })}
       <footer className="service-modal-actions sticky-actions">
-        <button type="button" className="cvx-btn" onClick={() => { onReset(); onClose(); }}><FontAwesomeIcon icon={['fas', 'rotate-left']} /> {fr ? 'Revenir au CV enregistré de la candidature' : 'Restore saved application resume'}</button>
-        <button type="button" className="cvx-btn cvx-btn--primary" onClick={() => onSave(draft)} disabled={saveState === 'saving'}><FontAwesomeIcon icon={['fas', 'floppy-disk']} /> {saveState === 'saving' ? (fr ? 'Enregistrement…' : 'Saving…') : fr ? 'Enregistrer ce CV de candidature' : 'Save this application resume'}</button>
+        <button type="button" className="cvx-btn" onClick={() => { onReset(); onClose(); }}><FontAwesomeIcon icon={['fas', 'rotate-left']} /> {defaultMode ? (fr ? 'Revenir aux données d’origine' : 'Restore original data') : (fr ? 'Revenir au CV enregistré de la candidature' : 'Restore saved application resume')}</button>
+        <button type="button" className="cvx-btn cvx-btn--primary" onClick={() => onSave(draft)} disabled={saveState === 'saving'}><FontAwesomeIcon icon={['fas', 'floppy-disk']} /> {saveState === 'saving' ? (fr ? 'Enregistrement…' : 'Saving…') : defaultMode ? (fr ? 'Enregistrer le CV par défaut' : 'Save default resume') : (fr ? 'Enregistrer ce CV de candidature' : 'Save this application resume')}</button>
       </footer>
     </ServiceModal>
   );
@@ -2513,8 +2513,10 @@ function AppCustome() {
   const [jobList, setJobList] = useState([]);
   const [applicationFormat, setApplicationFormat] = useState('cv');
   const [defaultFormat, setDefaultFormat] = useState('cv');
+  const [defaultResumeOverrides, setDefaultResumeOverrides] = useState({ fr: null, en: null });
 
-  const baseResume = locale === 'fr' ? resumeDataFr : resumeDataEn;
+  const staticBaseResume = locale === 'fr' ? resumeDataFr : resumeDataEn;
+  const baseResume = normalizeResumeData(staticBaseResume, defaultResumeOverrides[locale] ?? staticBaseResume);
   const baseCanada = baseResume;
   const isApplicationPage = page === 'application';
   const isCanadaView = (isApplicationPage || page === 'cv') && (isApplicationPage ? applicationFormat : defaultFormat) === 'canada';
@@ -2527,6 +2529,22 @@ function AppCustome() {
   const isLetterPage = page === 'cover-letter';
   const activeLetter = letters.find((item) => item.id === activeLetterId) ?? null;
   const displayedLetter = activeLetter ?? defaultLetter;
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/cv-settings/${encodeURIComponent(`cv-${locale}`)}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (!active) return;
+        let resume = null;
+        if (data?.overrides && isValidResumeData(data.overrides)) resume = data.overrides;
+        setDefaultResumeOverrides((current) => ({ ...current, [locale]: resume }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [locale]);
 
   useEffect(() => {
     const resumeElement = document.getElementById(page === 'cover-letter' ? 'area-cover-letter' : 'area-cv');
@@ -2552,13 +2570,13 @@ function AppCustome() {
   // Update document metadata so the printed PDF gets a meaningful title
   // and keywords (most browsers include the title in PDF metadata).
   useEffect(() => {
-    const meta = getResumeMeta(locale, isCanadaView ? 'canada' : page);
+    const meta = getResumeMeta(locale, isCanadaView ? 'canada' : page, activeData);
     document.title = meta.title;
     document.documentElement.lang = locale === 'fr' ? 'fr' : 'en';
     updateMeta('description', meta.description);
     updateMeta('subject', meta.title);
     updateMeta('keywords', meta.keywords);
-  }, [isCanadaView, locale, page]);
+  }, [activeData, isCanadaView, locale, page]);
 
   function updateMeta(name, content) {
     let element = document.querySelector(`meta[name="${name}"]`);
@@ -2917,6 +2935,47 @@ function AppCustome() {
     if (activeJob) persistApplicationResume(resume);
   }
 
+  async function handleSaveDefaultResume(resume) {
+    const fixedResume = normalizeResumeData(staticBaseResume, resume);
+    setCvSaveState('saving');
+    try {
+      const response = await fetch(`/api/cv-settings/${encodeURIComponent(`cv-${locale}`)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ settings: cvSettings, overrides: fixedResume }),
+      });
+      if (!response.ok) throw new Error('save failed');
+      setDefaultResumeOverrides((current) => ({ ...current, [locale]: fixedResume }));
+      setCvSaveState('saved');
+      setJsonError(locale === 'fr' ? 'CV par défaut enregistré dans la base de données.' : 'Default resume saved in the database.');
+      setTimeout(() => setCvSaveState(''), 1500);
+      setTimeout(() => setJsonError(''), 2500);
+    } catch {
+      setCvSaveState('error');
+      setJsonError(locale === 'fr' ? 'Impossible d’enregistrer le CV par défaut.' : 'Could not save the default resume.');
+      setTimeout(() => setCvSaveState(''), 2000);
+    }
+  }
+
+  async function handleResetDefaultResume() {
+    setCvSaveState('saving');
+    try {
+      const response = await fetch(`/api/cv-settings/${encodeURIComponent(`cv-${locale}`)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ settings: cvSettings, overrides: null }),
+      });
+      if (!response.ok) throw new Error('reset failed');
+      setDefaultResumeOverrides((current) => ({ ...current, [locale]: null }));
+      setCvSaveState('saved');
+      setJsonError(locale === 'fr' ? 'CV par défaut restauré.' : 'Default resume restored.');
+      setTimeout(() => setCvSaveState(''), 1500);
+      setTimeout(() => setJsonError(''), 2500);
+    } catch {
+      setCvSaveState('error');
+    }
+  }
+
   async function handleResetCv() {
     if (!hasOwnSettings) {
       setCvSettings(defaultCvSettings);
@@ -3097,14 +3156,15 @@ function AppCustome() {
           />
         )}
         {page !== 'tracker' && !isLetterPage && promptOpen && <PromptModal locale={locale} resumeData={baseResume} initialInstructions={promptInstructions} onSave={handleSavePrompt} onClose={() => setPromptOpen(false)} onCopied={(message) => { setJsonError(message); setTimeout(() => setJsonError(''), 1800); }} />}
-        {page === 'cv' && resumeEditorOpen && activeJob && (
+        {page === 'cv' && resumeEditorOpen && (
           <ResumeEditorModal
             locale={locale}
-            resumeData={normalizeResumeData(isCanadaView ? baseCanada : baseResume, jobResume ?? (isCanadaView ? baseCanada : baseResume))}
-            onSave={handleSaveResume}
-            onReset={() => { restoreApplicationResume(); setResumeEditorOpen(false); }}
+            resumeData={normalizeResumeData(isCanadaView ? baseCanada : baseResume, activeJob ? (jobResume ?? baseResume) : baseResume)}
+            onSave={activeJob ? handleSaveResume : handleSaveDefaultResume}
+            onReset={activeJob ? () => { restoreApplicationResume(); setResumeEditorOpen(false); } : handleResetDefaultResume}
             onClose={() => setResumeEditorOpen(false)}
             saveState={cvSaveState}
+            defaultMode={!activeJob}
           />
         )}
         {page !== 'tracker' && page !== 'cover-letter' && (
