@@ -11,9 +11,9 @@
   "basics": {
     "firstName": "Habibe",
     "lastName": "Kairhani",
-    "title": "Assistant RH",
+    "title": "Cadre Administration RH et Paie",
     "tagline": "Gestion RH quotidienne fiable, concrète et à l'écoute des équipes",
-    "summary": "Animé par la volonté de placer l'humain au cœur de l'entreprise, je propose une approche RH globale, soutenue par ma maîtrise du droit social et ma grande adaptabilité. Mon objectif est de m'engager à vos côtés dans le cadre d'un CDI pour soutenir votre développement, en vous apportant une gestion RH quotidienne qui soit à la fois fiable, concrète et à l'écoute des équipes.",
+    "summary": "Diplômé d’un Master 2 en Ressources Humaines, j’accompagne le pilotage opérationnel des politiques RH, la fiabilisation des processus administratifs et le contrôle de gestion sociale. Habitué à évoluer dans des environnements structurés et multi-acteurs, j’interviens sur l’harmonisation des pratiques, le développement des compétences, le suivi de la conformité réglementaire et le déploiement d’outils numériques RH (Power BI, SharePoint, HR Access, SILAE).",
     "location": "Paris, France (Mobile)",
     "phone": "+33 7 65 19 10 92",
     "email": "kairhanihabibe@gmail.com"
@@ -29,42 +29,60 @@
   "languages": [
     {
       "name": "Français",
-      "level": "Courant"
+      "level": "Bilingue"
     },
     {
       "name": "Anglais",
-      "level": "Intermédiaire"
+      "level": "Professionnel"
+    },
+    {
+      "name": "Arabe",
+      "level": "Langue maternelle"
     }
   ],
   "skillGroups": [
     {
-      "title": "Gestion administrative et Paie",
+      "title": "Conformité, Administration & Contrôle interne",
       "items": [
-        "Administration du personnel",
-        "Saisie et vérification des Éléments Variables de Paie (EVP)",
-        "Gestion des congés, absences et présences",
-        "Formalités d'intégration (DPAE, mutuelle, prévoyance)"
+        "Sécurisation administrative, conformité réglementaire et traçabilité documentaire",
+        "Contrôle interne des processus RH",
+        "Gestion des temps de travail et des absences",
+        "Fiabilisation des éléments variables de paie (EVP)",
+        "Gestion des affiliations sociales"
       ]
     },
     {
-      "title": "Pilotage de la formation",
+      "title": "Pilotage RH & Développement des compétences",
       "items": [
-        "Planification et suivi des actions de formation",
-        "Coordination de l'alternance et des stagiaires",
-        "Archivage numérique des attestations et documents"
+        "Mise en œuvre opérationnelle des politiques RH",
+        "Harmonisation des pratiques RH",
+        "Pilotage du plan de développement des compétences",
+        "Recrutement et parcours d’intégration",
+        "Gestion des emplois et des parcours professionnels (GEPP)",
+        "Accompagnement des référents opérationnels",
+        "Coordination opérationnelle et continuité d’activité",
+        "Contribution à l’attractivité et à l’équité des processus RH"
       ]
     },
     {
-      "title": "Reporting et Analyse",
+      "title": "Contrôle de gestion sociale & Reporting",
       "items": [
-        "Création et suivi d'indicateurs RH",
-        "Reporting et aide à la décision"
+        "Création et suivi d’indicateurs sociaux",
+        "Analyse des effectifs, de l’absentéisme et du turnover",
+        "Suivi des indicateurs de formation",
+        "Suivi des indicateurs de masse salariale",
+        "Analyse des données sociales",
+        "Reporting RH et aide à la décision",
+        "Contribution au pilotage budgétaire RH",
+        "Tableaux de bord décisionnels sous Power BI et Excel avancé"
       ]
     },
     {
-      "title": "Outils Informatiques",
+      "title": "Outils informatiques",
       "items": [
-        "Pack Office (Excel, Word...)",
+        "Pack Office",
+        "Excel avancé",
+        "Word",
         "SILAE",
         "Power BI",
         "HR Access",
@@ -83,30 +101,33 @@
   "highlights": [],
   "experience": [
     {
-      "role": "Assistant Manager RH",
+      "role": "Manager RH",
       "company": "SNCF Voyageurs",
       "location": "Pantin, France",
-      "period": "Septembre 2024 - Actuel",
+      "period": "Septembre 2024 - Août 2026",
       "bullets": [
-        "Gestion administrative complète des actions de formation : planification, suivi et mise à jour des dossiers.",
-        "Pilotage et coordination de l’alternance et des stagiaires, de l’intégration jusqu’au suivi administratif.",
+        "Gestion de la paie et de l’administration du personnel sur un périmètre de 850 salariés.",
+        "Déploiement opérationnel et suivi réglementaire des actions de formation, coordination des parcours d’alternance et d’intégration.",
+        "Répartition des tâches et suivi des priorités opérationnelles, en coordination avec la responsable.",
         "Participation au pilotage opérationnel des activités RH en lien avec la stratégie de l’entreprise.",
-        "Mise en place et gestion de l’archivage numérique des attestations et documents de formation.",
-        "Suivi rigoureux des congés, absences et présences du personnel, en lien avec le responsable.",
-        "Création, analyse et suivi d’indicateurs RH pour le reporting et l’aide à la décision.",
-        "Collecte, saisie et vérification des éléments variables de paie (heures, absences, primes, congés).",
-        "Traitement des requêtes individuelles relatives à la rémunération et aux avantages sociaux."
+        "Conception, analyse et suivi d’indicateurs RH (absences, effectifs, formation) sous Excel et Power BI pour éclairer les décisions de la direction.",
+        "Participation active à la digitalisation des processus et des flux d’information RH via SharePoint et les outils de gestion des demandes.",
+        "Contrôle des temps de travail, gestion des absences et vérification des éléments variables de paie (EVP).",
+        "Traitement des demandes individuelles liées à la rémunération et aux avantages sociaux."
       ]
     },
     {
-      "role": "Gestionnaire de Paie",
-      "company": "GDL Expertise",
-      "location": "Paris, France",
-      "period": "Mai 2024 - Juillet 2024",
+      "role": "Manager RH",
+      "company": "SNCF Voyageurs",
+      "location": "Pantin, France",
+      "period": "Septembre 2023 - Août 2024",
       "bullets": [
-        "Collecte, saisie et vérification mensuelle des Éléments Variables de Paie (EVP).",
-        "Suivi des temps de travail et traitement des absences (CP, RTT, arrêts maladie).",
-        "Gestion des formalités d'intégration : déclarations d'embauche (DPAE) et affiliations (mutuelle, prévoyance)."
+        "Pilotage de la gestion administrative du personnel d’un périmètre opérationnel : suivi des effectifs, mouvements internes, fins de contrats, gestion des absences et des temps de travail.",
+        "Reporting RH et pilotage d’activité : élaboration de tableaux de bord et suivi des indicateurs clés (absentéisme, turnover, taux de réalisation des entretiens, masse salariale) via Excel et Power BI.",
+        "Définition des besoins en recrutement avec les managers opérationnels et pilotage des processus de sélection des alternants, stagiaires, CDI et CDD.",
+        "Déploiement et optimisation des parcours d’intégration (onboarding) des nouveaux collaborateurs afin de sécuriser leur prise de poste.",
+        "Contribution aux démarches de Gestion des Emplois et des Parcours Professionnels (GEPP) pour anticiper les besoins futurs en compétences.",
+        "Accompagnement et conseil des managers de proximité sur les problématiques RH : management d’équipe, droit social, gestion des conflits et procédures disciplinaires."
       ]
     },
     {
@@ -126,16 +147,16 @@
   ],
   "education": [
     {
-      "degree": "Master Directeur des Ressources Humaines",
-      "school": "Ecole de Commerce ISCG",
+      "degree": "Master Manager des Ressources Humaines",
+      "school": "École de Commerce ISCG",
       "location": "Paris, France",
       "period": "Octobre 2024 - Juillet 2026"
     },
     {
-      "degree": "Licence Gestion Appliquée aux Sciences Humaines et Sociales",
-      "school": "Université Toulouse Jean-Jaurès",
-      "location": "Toulouse, France",
-      "period": "Septembre 2023 - Juin 2024"
+      "degree": "Bachelor Chargé de Mission RH",
+      "school": "École de Commerce ISCG",
+      "location": "Paris, France",
+      "period": "Octobre 2023 - Juillet 2024"
     }
   ],
   "certifications": []
