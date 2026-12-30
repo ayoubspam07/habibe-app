@@ -41,56 +41,62 @@
     }
   ],
   "skillGroups": [
-    {
-      "title": "Conformité, Administration & Contrôle interne",
-      "items": [
-        "Sécurisation administrative, conformité réglementaire et traçabilité documentaire",
-        "Contrôle interne des processus RH",
-        "Gestion des temps de travail et des absences",
-        "Fiabilisation des éléments variables de paie (EVP)",
-        "Gestion des affiliations sociales"
-      ]
-    },
-    {
-      "title": "Pilotage RH & Développement des compétences",
-      "items": [
-        "Mise en œuvre opérationnelle des politiques RH",
-        "Harmonisation des pratiques RH",
-        "Pilotage du plan de développement des compétences",
-        "Recrutement et parcours d’intégration",
-        "Gestion des emplois et des parcours professionnels (GEPP)",
-        "Accompagnement des référents opérationnels",
-        "Coordination opérationnelle et continuité d’activité",
-        "Contribution à l’attractivité et à l’équité des processus RH"
-      ]
-    },
-    {
-      "title": "Contrôle de gestion sociale & Reporting",
-      "items": [
-        "Création et suivi d’indicateurs sociaux",
-        "Analyse des effectifs, de l’absentéisme et du turnover",
-        "Suivi des indicateurs de formation",
-        "Suivi des indicateurs de masse salariale",
-        "Analyse des données sociales",
-        "Reporting RH et aide à la décision",
-        "Contribution au pilotage budgétaire RH",
-        "Tableaux de bord décisionnels sous Power BI et Excel avancé"
-      ]
-    },
-    {
-      "title": "Outils informatiques",
-      "items": [
-        "Pack Office",
-        "Excel avancé",
-        "Word",
-        "SILAE",
-        "Power BI",
-        "HR Access",
-        "SharePoint",
-        "Demande RH"
-      ]
-    }
-  ],
+  {
+    "title": "Administration RH, Paie & Conformité",
+    "items": [
+      "Administration du personnel (ADP)",
+      "Gestion des temps et activités (GTA)",
+      "Gestion des absences",
+      "Contrôle des EVP",
+      "Affiliations sociales",
+      "Contrôle interne RH",
+      "Conformité réglementaire",
+      "Traçabilité documentaire"
+    ]
+  },
+  {
+    "title": "Pilotage & Développement RH",
+    "items": [
+      "Pilotage opérationnel RH",
+      "Politiques RH",
+      "GEPP",
+      "Plan de développement des compétences (PDC)",
+      "Recrutement",
+      "Onboarding",
+      "Formation & Alternance",
+      "Accompagnement des managers",
+      "Harmonisation des processus RH"
+    ]
+  },
+  {
+    "title": "Contrôle de gestion sociale & Reporting",
+    "items": [
+      "HR Analytics",
+      "KPI sociaux",
+      "Reporting RH",
+      "Suivi des effectifs",
+      "Absentéisme & Turnover",
+      "Suivi de la masse salariale",
+      "Pilotage budgétaire RH",
+      "Analyse des données sociales",
+      "Tableaux de bord RH",
+      "Aide à la décision"
+    ]
+  },
+  {
+    "title": "SIRH & Outils informatiques",
+    "items": [
+      "Digitalisation RH",
+      "Power BI",
+      "Excel avancé",
+      "HR Access",
+      "SILAE",
+      "SharePoint",
+      "Demande RH",
+      "Pack Office"
+    ]
+  }
+],
   "softSkills": [
     "Esprit d'équipe",
     "Sens du relationnel",
