@@ -12,7 +12,6 @@
     "firstName": "Habibe",
     "lastName": "Kairhani",
     "title": "Cadre Administration RH et Paie",
-    "tagline": "Gestion RH quotidienne fiable, concrète et à l'écoute des équipes",
     "summary": "Diplômé d’un Master 2 en Ressources Humaines, j’accompagne le pilotage opérationnel des politiques RH, la fiabilisation des processus administratifs et le contrôle de gestion sociale. Habitué à évoluer dans des environnements structurés et multi-acteurs, j’interviens sur l’harmonisation des pratiques, le développement des compétences, le suivi de la conformité réglementaire et le déploiement d’outils numériques RH (Power BI, SharePoint, HR Access, SILAE).",
     "location": "Paris, France (Mobile)",
     "phone": "+33 7 65 19 10 92",
@@ -41,48 +40,48 @@
     }
   ],
   "skillGroups": [
-  {
-    "title": "Administration RH & Paie",
-    "items": [
-      "ADP, GTA, EVP",
-      "Gestion des absences",
-      "Affiliations sociales",
-      "Rémunération",
-      "Conformité sociale",
-      "Contrôle interne"
-    ]
-  },
-  {
-    "title": "Pilotage & Développement RH",
-    "items": [
-      "Pilotage opérationnel RH",
-      "GEPP & PDC",
-      "Recrutement & Onboarding",
-      "Formation & Alternance",
-      "Accompagnement des managers",
-      "Droit social"
-    ]
-  },
-  {
-    "title": "Contrôle de gestion sociale",
-    "items": [
-      "HR Analytics",
-      "KPI & Reporting RH",
-      "Effectifs, Absentéisme & Turnover",
-      "Suivi de la masse salariale",
-      "Suivi budgétaire RH"
-    ]
-  },
-  {
-    "title": "SIRH & Outils",
-    "items": [
-      "HR Access, SILAE",
-      "Power BI, Excel avancé",
-      "SharePoint, Demande RH",
-      "Digitalisation RH"
-    ]
-  }
-],
+    {
+      "title": "Administration RH & Paie",
+      "items": [
+        "ADP, GTA, EVP",
+        "Gestion des absences",
+        "Affiliations sociales",
+        "Rémunération",
+        "Conformité sociale",
+        "Contrôle interne"
+      ]
+    },
+    {
+      "title": "Pilotage & Développement RH",
+      "items": [
+        "Pilotage opérationnel RH",
+        "GEPP & PDC",
+        "Recrutement & Onboarding",
+        "Formation & Alternance",
+        "Accompagnement des managers",
+        "Droit social"
+      ]
+    },
+    {
+      "title": "Contrôle de gestion sociale",
+      "items": [
+        "HR Analytics",
+        "KPI & Reporting RH",
+        "Effectifs, Absentéisme & Turnover",
+        "Suivi de la masse salariale",
+        "Suivi budgétaire RH"
+      ]
+    },
+    {
+      "title": "SIRH & Outils",
+      "items": [
+        "HR Access, SILAE",
+        "Power BI, Excel avancé",
+        "SharePoint, Demande RH",
+        "Digitalisation RH"
+      ]
+    }
+  ],
   "softSkills": [
     "Esprit d'équipe",
     "Sens du relationnel",
@@ -92,51 +91,66 @@
   ],
   "highlights": [],
   "experience": [
-    {
-      "role": "Manager RH",
-      "company": "SNCF Voyageurs",
-      "location": "Pantin, France",
-      "period": "Septembre 2024 - Août 2026",
-      "bullets": [
-        "Gestion de la paie et de l’administration du personnel sur un périmètre de 850 salariés.",
-        "Déploiement opérationnel et suivi réglementaire des actions de formation, coordination des parcours d’alternance et d’intégration.",
-        "Répartition des tâches et suivi des priorités opérationnelles, en coordination avec la responsable.",
-        "Participation au pilotage opérationnel des activités RH en lien avec la stratégie de l’entreprise.",
-        "Conception, analyse et suivi d’indicateurs RH (absences, effectifs, formation) sous Excel et Power BI pour éclairer les décisions de la direction.",
-        "Participation active à la digitalisation des processus et des flux d’information RH via SharePoint et les outils de gestion des demandes.",
-        "Contrôle des temps de travail, gestion des absences et vérification des éléments variables de paie (EVP).",
-        "Traitement des demandes individuelles liées à la rémunération et aux avantages sociaux."
-      ]
-    },
-    {
-      "role": "Manager RH",
-      "company": "SNCF Voyageurs",
-      "location": "Pantin, France",
-      "period": "Septembre 2023 - Août 2024",
-      "bullets": [
-        "Pilotage de la gestion administrative du personnel d’un périmètre opérationnel : suivi des effectifs, mouvements internes, fins de contrats, gestion des absences et des temps de travail.",
-        "Reporting RH et pilotage d’activité : élaboration de tableaux de bord et suivi des indicateurs clés (absentéisme, turnover, taux de réalisation des entretiens, masse salariale) via Excel et Power BI.",
-        "Définition des besoins en recrutement avec les managers opérationnels et pilotage des processus de sélection des alternants, stagiaires, CDI et CDD.",
-        "Déploiement et optimisation des parcours d’intégration (onboarding) des nouveaux collaborateurs afin de sécuriser leur prise de poste.",
-        "Contribution aux démarches de Gestion des Emplois et des Parcours Professionnels (GEPP) pour anticiper les besoins futurs en compétences.",
-        "Accompagnement et conseil des managers de proximité sur les problématiques RH : management d’équipe, droit social, gestion des conflits et procédures disciplinaires."
-      ]
-    },
-    {
-      "role": "Conseiller Client",
-      "company": "Centre d’appel Webhelp",
-      "location": "Fès, Maroc",
-      "period": "Septembre 2022 - Août 2023",
-      "bullets": [
-        "Accueil et réponse aux clients par téléphone, e-mail et messagerie.",
-        "Information claire et précise sur les produits et services.",
-        "Gestion et résolution rapide des réclamations clients.",
-        "Suivi des dossiers clients et mise à jour des bases de données.",
-        "Coordination avec les équipes internes pour traiter les demandes complexes.",
-        "Respect des objectifs de performance et des standards qualité."
-      ]
-    }
-  ],
+  {
+    "role": "Manager RH",
+    "company": "SNCF Voyageurs",
+    "location": "Pantin, France",
+    "period": "Septembre 2024 - Août 2026",
+    "mission": "Pilotage opérationnel des activités RH, administration du personnel, fiabilisation des processus de paie et digitalisation RH sur un périmètre de 850 salariés.",
+    "stack": [
+      "Excel",
+      "Power BI",
+      "SharePoint",
+      "Outils de gestion des demandes RH"
+    ],
+    "bullets": [
+      "Gestion de la paie et de l’*administration du personnel* sur un périmètre de *850 salariés*.",
+      "Contrôle des temps de travail (*GTA*), gestion des absences et vérification des *éléments variables de paie (EVP)*.",
+      "Déploiement opérationnel et suivi réglementaire des actions de *formation*, coordination des parcours d’alternance et d’intégration.",
+      "Conception, analyse et suivi des *KPI sociaux* (absentéisme, effectifs, formation) sous *Excel* et *Power BI* pour éclairer les décisions de la direction.",
+      "Participation à la *digitalisation des processus RH* et à l’optimisation des flux d’information via *SharePoint* et les outils de gestion des demandes.",
+      "Répartition des tâches, coordination opérationnelle et suivi des priorités en collaboration avec la responsable RH.",
+      "Participation au *pilotage des activités RH* en lien avec la stratégie de l’entreprise et les besoins opérationnels.",
+      "Traitement des demandes individuelles relatives à la *rémunération*, aux avantages sociaux et à la gestion administrative."
+    ]
+  },
+  {
+    "role": "Manager RH",
+    "company": "SNCF Voyageurs",
+    "location": "Pantin, France",
+    "period": "Septembre 2023 - Août 2024",
+    "mission": "Gestion opérationnelle des activités RH, développement des compétences, recrutement, reporting social et accompagnement des managers de proximité.",
+    "stack": [
+      "Excel",
+      "Power BI"
+    ],
+    "bullets": [
+      "Pilotage de l’*administration du personnel (ADP)* : suivi des effectifs, mobilité interne, fins de contrats, absences et temps de travail.",
+      "Conception de *tableaux de bord RH* et suivi des *KPI sociaux* : absentéisme, turnover, taux de réalisation des entretiens et masse salariale via Excel et Power BI.",
+      "Identification des besoins avec les managers opérationnels et pilotage des processus de *recrutement* et de sélection (CDI, CDD, alternants et stagiaires).",
+      "Déploiement et optimisation des parcours d’intégration (*onboarding*) afin de sécuriser la prise de poste des nouveaux collaborateurs.",
+      "Contribution aux démarches de *GEPP* pour anticiper les besoins futurs en emplois et compétences.",
+      "Accompagnement et conseil des *managers de proximité* sur les problématiques RH : management d’équipe, droit social, gestion des conflits et procédures disciplinaires."
+    ]
+  },
+  {
+    "role": "Conseiller Client",
+    "company": "Centre d’appel Webhelp",
+    "location": "Fès, Maroc",
+    "period": "Septembre 2022 - Août 2023",
+    "mission": "Gestion administrative du personnel, suivi des obligations sociales, préparation des éléments de paie et coordination des parcours d’intégration.",
+    "stack": [],
+    "bullets": [
+      "Rédaction et suivi des *contrats de travail*, avenants, périodes d’essai, renouvellements, départs et soldes de tout compte (*STC*).",
+      "Gestion des entrées et sorties du personnel, des *affiliations sociales* et des déclarations auprès des organismes sociaux (*CNSS, AMO, mutuelle*).",
+      "Préparation des éléments destinés aux *instances représentatives du personnel* et aux délégués.",
+      "Suivi des absences et retards, constitution des *dossiers disciplinaires* : avertissements et mises à pied, dans le respect des délais légaux.",
+      "Contrôle du pointage, des congés, des arrêts maladie et des horaires atypiques dans le cadre de la *gestion des temps et activités (GTA)*.",
+      "Collecte, contrôle et transmission des *EVP* : primes sur objectifs, primes d’assiduité et de langue, heures supplémentaires et retenues pour absences.",
+      "Préparation des dossiers administratifs des nouveaux collaborateurs et des salariés bénéficiant d’une promotion, remise des documents internes et suivi de l’*onboarding*."
+    ]
+  }
+],
   "education": [
     {
       "degree": "Master Manager des Ressources Humaines",
@@ -149,6 +163,12 @@
       "school": "École de Commerce ISCG",
       "location": "Paris, France",
       "period": "Octobre 2023 - Juillet 2024"
+    },
+    {
+      "degree": "Licence en Économie et Gestion",
+      "school": "Université Sidi Mohammed Ben Abdellah",
+      "location": "Fès, Maroc",
+      "period": "Septembre 2018 - Juin 2022"
     }
   ],
   "certifications": []
