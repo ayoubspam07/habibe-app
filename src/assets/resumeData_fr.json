@@ -42,58 +42,74 @@
   ],
   "skillGroups": [
   {
-    "title": "Administration RH, Paie & Conformité",
+    "title": "Administration du personnel & Paie",
     "items": [
       "Administration du personnel (ADP)",
       "Gestion des temps et activités (GTA)",
-      "Gestion des absences",
       "Contrôle des EVP",
+      "Gestion des absences",
       "Affiliations sociales",
-      "Contrôle interne RH",
-      "Conformité réglementaire",
-      "Traçabilité documentaire"
+      "Rémunération et avantages sociaux",
+      "Mobilité interne et fins de contrats"
     ]
   },
   {
-    "title": "Pilotage & Développement RH",
+    "title": "Conformité & Contrôle interne RH",
     "items": [
-      "Pilotage opérationnel RH",
-      "Politiques RH",
-      "GEPP",
-      "Plan de développement des compétences (PDC)",
-      "Recrutement",
-      "Onboarding",
-      "Formation & Alternance",
-      "Accompagnement des managers",
+      "Conformité réglementaire",
+      "Contrôle interne RH",
+      "Droit social",
+      "Fiabilisation des données RH",
+      "Traçabilité documentaire",
       "Harmonisation des processus RH"
     ]
   },
   {
-    "title": "Contrôle de gestion sociale & Reporting",
+    "title": "Pilotage RH & Accompagnement",
     "items": [
-      "HR Analytics",
+      "Pilotage opérationnel RH",
+      "Coordination d’activité",
+      "Déploiement des politiques RH",
+      "Accompagnement des managers",
+      "Gestion des conflits",
+      "Procédures disciplinaires",
+      "GEPP"
+    ]
+  },
+  {
+    "title": "Recrutement & Développement RH",
+    "items": [
+      "Identification des besoins",
+      "Recrutement et sélection",
+      "Onboarding",
+      "Formation professionnelle",
+      "Gestion de l’alternance",
+      "Plan de développement des compétences (PDC)"
+    ]
+  },
+  {
+    "title": "Contrôle de gestion sociale & HR Analytics",
+    "items": [
       "KPI sociaux",
       "Reporting RH",
-      "Suivi des effectifs",
+      "Analyse des effectifs",
       "Absentéisme & Turnover",
       "Suivi de la masse salariale",
-      "Pilotage budgétaire RH",
-      "Analyse des données sociales",
+      "Suivi budgétaire RH",
       "Tableaux de bord RH",
       "Aide à la décision"
     ]
   },
   {
-    "title": "SIRH & Outils informatiques",
+    "title": "SIRH & Digitalisation RH",
     "items": [
-      "Digitalisation RH",
-      "Power BI",
-      "Excel avancé",
       "HR Access",
       "SILAE",
+      "Power BI",
+      "Excel avancé",
       "SharePoint",
       "Demande RH",
-      "Pack Office"
+      "Digitalisation des processus RH"
     ]
   }
 ],
