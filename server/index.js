@@ -2,20 +2,17 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { MongoClient, ObjectId } from 'mongodb';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const { MONGODB_URI, MONGODB_DB = 'job_tracker', PORT = 3001 } = process.env;
 
-if (!MONGODB_URI) {
-  console.error('Missing MONGODB_URI. Set it in your .env file.');
-  process.exit(1);
-}
-
 const STATUSES = ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected'];
 
-const client = new MongoClient(MONGODB_URI);
+const client = MONGODB_URI ? new MongoClient(MONGODB_URI) : null;
 let applications;
-let coverLetters;
 let cvSettings;
+let connectionPromise;
 
 function sanitizeTitle(value) {
   let title = String(value ?? '').trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
@@ -28,17 +25,31 @@ function sanitizeTitle(value) {
 }
 
 async function connect() {
-  await client.connect();
-  const db = client.db(MONGODB_DB);
-  applications = db.collection('applications');
-  coverLetters = db.collection('cover_letters');
-  cvSettings = db.collection('cv_settings');
-  console.log(`Connected to MongoDB (db: ${MONGODB_DB})`);
+  if (!MONGODB_URI) {
+    throw new Error('Missing MONGODB_URI. Set it in your environment.');
+  }
+  if (!connectionPromise) {
+    connectionPromise = client.connect().then(() => {
+      const db = client.db(MONGODB_DB);
+      applications = db.collection('applications');
+      cvSettings = db.collection('cv_settings');
+      console.log(`Connected to MongoDB (db: ${MONGODB_DB})`);
+    });
+  }
+  return connectionPromise;
 }
 
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
+app.use(async (_req, res, next) => {
+  try {
+    await connect();
+    next();
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
 function serialize(doc) {
   return { ...doc, title: sanitizeTitle(doc.title), id: doc._id.toString(), _id: undefined };
@@ -60,8 +71,6 @@ function sanitize(body = {}) {
     title: sanitizeTitle(body.title),
     company: String(body.company ?? '').trim(),
     url: String(body.url ?? '').trim(),
-    appliedAt: String(body.appliedAt ?? '').trim(),
-    applicationEmail: String(body.applicationEmail ?? '').trim(),
     location: String(body.location ?? '').trim(),
     contractType: String(body.contractType ?? '').trim(),
     summary: String(body.summary ?? ''),
@@ -72,7 +81,6 @@ function sanitize(body = {}) {
     qualified: body.qualified === true,
     matchScore,
     assessment: String(body.assessment ?? ''),
-    coverLetter: String(body.coverLetter ?? body.cover_letter ?? ''),
     resumeJson: String(body.resumeJson ?? ''),
     status,
   };
@@ -96,12 +104,7 @@ app.post('/api/applications', async (req, res) => {
       return res.status(400).json({ error: 'Title and company are required.' });
     }
     const now = new Date();
-    const result = await applications.insertOne({
-      ...data,
-      appliedAt: data.appliedAt || now.toISOString().slice(0, 10),
-      createdAt: now,
-      updatedAt: now,
-    });
+    const result = await applications.insertOne({ ...data, createdAt: now, updatedAt: now });
     const doc = await applications.findOne({ _id: result.insertedId });
     res.status(201).json(serialize(doc));
   } catch (err) {
@@ -139,97 +142,6 @@ app.delete('/api/applications/:id', async (req, res) => {
   }
 });
 
-const LETTER_PARAGRAPH_COUNT = 5;
-
-function sanitizeLetter(body = {}) {
-  const paragraphs = Array.isArray(body.body)
-    ? body.body.map((v) => String(v ?? '').trim())
-    : [];
-  return {
-    company: String(body.company ?? '').trim(),
-    jobTitle: String(body.jobTitle ?? '').trim(),
-    location: String(body.location ?? '').trim(),
-    url: String(body.url ?? '').trim(),
-    subject: String(body.subject ?? '').trim(),
-    salutation: String(body.salutation ?? '').trim(),
-    body: paragraphs,
-    signoff: String(body.signoff ?? '').trim(),
-    signature: String(body.signature ?? '').trim(),
-    locale: body.locale === 'en' ? 'en' : 'fr',
-  };
-}
-
-function isValidLetter(data) {
-  return (
-    data.company &&
-    data.body.length === LETTER_PARAGRAPH_COUNT &&
-    data.body.every(Boolean)
-  );
-}
-
-function serializeLetter(doc) {
-  return { ...doc, id: doc._id.toString(), _id: undefined };
-}
-
-// List all saved cover letters (newest first).
-app.get('/api/cover-letters', async (_req, res) => {
-  try {
-    const docs = await coverLetters.find().sort({ createdAt: -1 }).toArray();
-    res.json(docs.map(serializeLetter));
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Create a cover letter.
-app.post('/api/cover-letters', async (req, res) => {
-  try {
-    const data = sanitizeLetter(req.body);
-    if (!isValidLetter(data)) {
-      return res.status(400).json({ error: 'Company and five body paragraphs are required.' });
-    }
-    const now = new Date();
-    const result = await coverLetters.insertOne({ ...data, createdAt: now, updatedAt: now });
-    const doc = await coverLetters.findOne({ _id: result.insertedId });
-    res.status(201).json(serializeLetter(doc));
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Update a cover letter.
-app.patch('/api/cover-letters/:id', async (req, res) => {
-  try {
-    if (!ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({ error: 'Invalid id.' });
-    }
-    const data = sanitizeLetter(req.body);
-    if (!isValidLetter(data)) {
-      return res.status(400).json({ error: 'Company and five body paragraphs are required.' });
-    }
-    const _id = new ObjectId(req.params.id);
-    await coverLetters.updateOne({ _id }, { $set: { ...data, updatedAt: new Date() } });
-    const doc = await coverLetters.findOne({ _id });
-    if (!doc) return res.status(404).json({ error: 'Not found.' });
-    res.json(serializeLetter(doc));
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// Delete a cover letter.
-app.delete('/api/cover-letters/:id', async (req, res) => {
-  try {
-    if (!ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({ error: 'Invalid id.' });
-    }
-    await coverLetters.deleteOne({ _id: new ObjectId(req.params.id) });
-    res.status(204).end();
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
 // Get saved CV customization for a given key (e.g. "cv-fr").
 app.get('/api/cv-settings/:key', async (req, res) => {
   try {
@@ -258,11 +170,25 @@ app.put('/api/cv-settings/:key', async (req, res) => {
   }
 });
 
-connect()
-  .then(() => {
-    app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
-  })
-  .catch((err) => {
-    console.error('Failed to connect to MongoDB:', err.message);
-    process.exit(1);
+
+export default app;
+
+if (process.env.VERCEL !== '1') {
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
+  const distPath = path.join(__dirname, '../dist');
+
+  app.use(express.static(distPath));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
   });
+
+  connect()
+    .then(() => {
+      app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
+    })
+    .catch((err) => {
+      console.error('Failed to connect to MongoDB:', err.message);
+      process.exit(1);
+    });
+}
