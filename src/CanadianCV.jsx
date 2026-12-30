@@ -15,6 +15,15 @@ const CANADA_TEXT = {
   },
 };
 
+function renderExperienceBullet(text) {
+  return String(text).split(/(\*[^*]+\*)/g).map((part, index) => {
+    if (/^\*[^*]+\*$/.test(part)) {
+      return <strong key={`${part}-${index}`}>{part.slice(1, -1)}</strong>;
+    }
+    return part;
+  });
+}
+
 function CanadianCV({ resumeData, locale, settings }) {
   const t = CANADA_TEXT[locale] ?? CANADA_TEXT.en;
   const { basics, links = [], languages = [], skillGroups = [], experience = [], education = [] } = resumeData;
@@ -83,7 +92,7 @@ function CanadianCV({ resumeData, locale, settings }) {
               const renderBullets = (bullets) => bullets?.length > 0 && (
                 <ul className="ca-bullets">
                   {bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
+                    <li key={bullet}>{renderExperienceBullet(bullet)}</li>
                   ))}
                 </ul>
               );
@@ -92,38 +101,47 @@ function CanadianCV({ resumeData, locale, settings }) {
                 <article className="ca-entry" key={`${job.company}-${job.role}`}>
                   <div className="ca-entry-head">
                     <div className="ca-entry-identity">
-                      <h3 className="ca-entry-title">{job.role}</h3>
-                      <p className="ca-entry-sub">{job.company}</p>
+                      {!job.contracts && <h3 className="ca-entry-title">{job.role}</h3>}
+                      {!job.contracts && <p className="ca-entry-sub ca-company-name">{job.company}</p>}
                     </div>
-                    {job.contracts ? (
-                      job.location && (
-                        <div className="ca-entry-meta">
-                          <span className="ca-entry-location">{job.location}</span>
-                        </div>
-                      )
-                    ) : (
+                    {!job.contracts && (
                       <div className="ca-entry-meta">
                         <span className="ca-entry-period">{job.period}</span>
                         {job.location && <span className="ca-entry-location">{job.location}</span>}
-                        {job.contractType && job.contractType.split('·').map((type) => {
-                          const label = type.trim();
-                          return <span className="ca-contract-type-badge" key={label}>{label}</span>;
-                        })}
                       </div>
                     )}
                   </div>
                   {job.contracts
                     ? job.contracts.map((contract) => (
-                      <div className="ca-contract" key={`${contract.contractType}-${contract.period}`}>
+                      <div className="ca-contract" key={contract.period}>
                         <div className="ca-contract-head">
-                          <span className="ca-contract-type-badge">{contract.contractType}</span>
-                          <span className="ca-entry-period">{contract.period}</span>
+                          <div className="ca-contract-identity">
+                            <span className="ca-contract-company">{job.company}</span>
+                            <span className="ca-contract-title">{contract.title || job.role}</span>
+                          </div>
+                          <div className="ca-entry-meta">
+                            {contract.period && <span className="ca-entry-period">{contract.period}</span>}
+                            {job.location && <span className="ca-entry-location">{job.location}</span>}
+                          </div>
                         </div>
+                        {contract.mission && <p className="ca-mission">{contract.mission}</p>}
                         {renderBullets(contract.bullets)}
+                        {contract.stack?.length > 0 && (
+                          <p className="ca-stack">
+                            <strong>{locale === 'fr' ? 'Stack technique :' : 'Tech stack:'}</strong>{' '}
+                            {contract.stack.join(', ')}.
+                          </p>
+                        )}
                       </div>
                     ))
                     : renderBullets(job.bullets)}
                   {job.contracts && renderBullets(job.bullets)}
+                  {job.stack?.length > 0 && (
+                    <p className="ca-stack">
+                      <strong>{locale === 'fr' ? 'Stack technique :' : 'Tech stack:'}</strong>{' '}
+                      {job.stack.join(', ')}.
+                    </p>
+                  )}
                 </article>
               );
             })}
